@@ -4,6 +4,7 @@
 
 ##### Buttons Views
 - [Buttons & Views](Buttons-&-Views)
+- [Images & Masking](Images-&-Masking) 
 
 ##### List, Grids & TableViews
 - [List](List)
