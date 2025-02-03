@@ -22,9 +22,39 @@ Both Create Objects
  stolenCar = myCarStruct // makes a copy
 ```
 
+## Array vs Set
+[Reference](https://www.youtube.com/watch?v=XTAziR-tY-A&t=3252s): 
 
+- Array can have the same values and always right order
+- Sets haven duplicates, unordered, best performance 
 
+```
+Var students: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
 
+// overlap
+var students1: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
+var students2: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
+
+let experiencedDevs = students1.intersection(students2)
+
+// Subract 
+Let jrSwiftDev = students1.subtracting(student2)
+
+// Disjoint
+Returns true if no overlap
+student1.isDisjoint(with: student2) 
+
+// Union
+// Exclusive 
+
+// Subset 
+swiftUIDevs.isSubset(of: swiftDevs) 
+
+// Superset
+
+// Insert, Delete, Find
+swiftDev.insert(“Rudeboy”)
+```
 
 ## TidBits
 Context 
