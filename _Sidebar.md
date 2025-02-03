@@ -3,6 +3,7 @@
 ### [🏠 Home](Home)
 - [Basics](Basics)
 - [Foundational](Foundational)
+- [Filtering](Filtering)
 
 #### Accessibility
 - [Accessibility](Accessibility)
