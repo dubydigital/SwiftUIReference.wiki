@@ -21,6 +21,9 @@
 - [NavigationStack](NavigationStack)
 - [NavigationSplitView](NavigationSplitView)
 
+##### Build, Permissions, Info.Plist
+- [Permissions](Permissions)
+
 
 ##### Links
 - [🔗 External Resource](https://youtu.be/b1oC7sLIgpI?si=mnOQO0NKv3N8prTD)
