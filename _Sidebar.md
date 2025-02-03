@@ -36,5 +36,9 @@
 #### SwiftUI Preview
 - [Previews](Previews)
 
+#### Misc
+- [Cool Features](Cool-Features)
+
+
 ##### Links
 - [🔗 External Resource](https://youtu.be/b1oC7sLIgpI?si=mnOQO0NKv3N8prTD)
