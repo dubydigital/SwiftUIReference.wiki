@@ -4,12 +4,12 @@
 
 ## Quick Ref
 - .sheet sample 
-``.sheet(isPresented: $isShowingSafariView, content: {											
+ ``.sheet(isPresented: $isShowingSafariView, content: {											
             SafariView(url: URL(string: framework.urlString) ?? URL(string: "www.apple.com")!)
         })																					
 ``
 - .fullScreenCover
-``.fullScreenCover(isPresented: $isShowingSafariView, content: {
+ ``.fullScreenCover(isPresented: $isShowingSafariView, content: {
             SafariView(url: URL(string: framework.urlString) ?? URL(string: "www.apple.com")!)
         })``
 
