@@ -16,7 +16,7 @@
 ##### Text vs Label
 - [Text & Label](Text-&-Label)
 
-##### Navigation
+##### Navigation(Navigation)
 - [NavigationView](NavigationView)
 - [NavigationStack](NavigationStack)
 - [NavigationSplitView](NavigationSplitView)
