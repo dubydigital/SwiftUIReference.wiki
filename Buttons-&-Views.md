@@ -1,6 +1,26 @@
 # Buttons & Views 
 Simple button and View samples
 
+## Gradients & Blurs 
+```
+ZStack {
+                // LinearGradient Sample Background
+                LinearGradient(gradient: Gradient(colors: [Color.blue, Color.white]),
+                               startPoint: .topLeading,
+                               endPoint: .bottomTrailing)
+                .edgesIgnoringSafeArea(.all)
+                
+                // Rectangle with Blur
+                Rectangle()
+                    .fill(Color.white.opacity(0.3) )
+                    .edgesIgnoringSafeArea(.all)
+                    .cornerRadius(20)
+                    .padding(10)
+                    .blur(radius: 10)
+}
+```
+
+## Views & Buttons
 ```
 import SwiftUI
 
