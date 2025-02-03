@@ -1,5 +1,10 @@
 ## Basics 
 
+## SwiftUI Modfiers
+
+Order 
+- Text > Frame > BGColor > ForeColor > Font > Corner Radius
+
 ##### Dictionary
 ```
 // Defining a dictionary with country codes and country names
