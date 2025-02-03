@@ -1,6 +1,7 @@
 # 📚 Documentation
 
 ### [🏠 Home](Home)
+- [Basics](Basics)
 - [Foundational](Foundational)
 
 #### Accessibility
