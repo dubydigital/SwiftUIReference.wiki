@@ -8,6 +8,7 @@
 
 ##### List, Grids & TableViews
 - [List](List)
+- [Grid](Grid)
 
 ##### Alerts
 - [🅰️ Alert View](Alert-View)
