@@ -94,6 +94,7 @@ struct AccessibilityRefView: View {
 
 #Preview {
     AccessibilityRefView()
+        .preferredColorScheme(.dark)		
 }
 ```
 
