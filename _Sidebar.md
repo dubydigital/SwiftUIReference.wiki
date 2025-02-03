@@ -3,6 +3,7 @@
 ### [🏠 Home](Home)
 - [Basics](Basics)
 - [Foundational](Foundational)
+- [Property Wrappers](Property-Wrappers)
 - [Optionals](Optionals)
 - [Filtering](Filtering)
 
