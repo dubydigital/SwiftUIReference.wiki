@@ -2,6 +2,9 @@
 
 ### [🏠 Home](Home)
 
+#### Accessibility
+- [Accessibility](Accessibility)
+
 ##### Buttons Views
 - [Buttons & Views](Buttons-&-Views)
 - [Image, Masking & Scroll](Images,-Masking-&-Scroll) 
