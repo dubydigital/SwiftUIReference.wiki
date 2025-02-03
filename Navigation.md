@@ -2,6 +2,18 @@
 - Data-Driven Navigation API
 - NavigationView requires Navigation Sheet 
 
+## Quick Ref
+- .sheet sample 
+``.sheet(isPresented: $isShowingSafariView, content: {											
+            SafariView(url: URL(string: framework.urlString) ?? URL(string: "www.apple.com")!)
+        })																					
+``
+- .fullScreenCover
+``.fullScreenCover(isPresented: $isShowingSafariView, content: {
+            SafariView(url: URL(string: framework.urlString) ?? URL(string: "www.apple.com")!)
+        })``
+
+
 ## NavigationStack uses NavigationDestination(for: Hashable.Protocol.. )
 ```
 @State private var path: [String] = []
