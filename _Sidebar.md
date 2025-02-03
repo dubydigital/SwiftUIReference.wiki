@@ -8,7 +8,8 @@
 
 ##### List, Grids & TableViews
 - [List](List)
-- [Grid](Grid)
+- [LazyVGrid](LazyVGrid)
+- [LazyHGrid](LazyHGrid)
 
 ##### Alerts
 - [🅰️ Alert View](Alert-View)
