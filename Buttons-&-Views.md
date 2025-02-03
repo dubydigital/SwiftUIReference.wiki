@@ -20,6 +20,14 @@ ZStack {
 }
 ```
 
+## Rectangle Sample
+```
+VStack {															
+   Rectangle()										
+   .frame(maxWidth: .infinity, maxHeight:300)	
+}		
+```
+
 ## Views & Buttons
 ```
 import SwiftUI
