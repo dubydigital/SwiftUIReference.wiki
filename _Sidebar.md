@@ -10,6 +10,9 @@
 #### Accessibility
 - [Accessibility](Accessibility)
 
+#### Animations 
+- [Animations](Animations)
+
 ##### Buttons Views
 - [Buttons & Views](Buttons-&-Views)
 - [Image, Masking & Scroll](Images,-Masking-&-Scroll) 
