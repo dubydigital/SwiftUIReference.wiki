@@ -42,6 +42,10 @@ for (code, name) in countryCodes {
 ```
  ForEach(items, id: \.self) { item in
                      Text("Item \(item)")}
+
+for i in 1...5 {
+    print(i)
+}
 ```
 
 #### Random Generator
