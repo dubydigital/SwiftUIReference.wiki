@@ -2,6 +2,7 @@
 
 ### [🏠 Home](Home)
 - [Basics](Basics)
+- [Loops](Loops)
 - [Foundational](Foundational)
 - [Property Wrappers](Property-Wrappers)
 - [Optionals](Optionals)
