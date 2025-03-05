@@ -11,6 +11,14 @@ for i in 1...5 {
     print(\"Iteration: \\(i)\")
 }
 
+for i in 0..<5 {
+    print(\"Iteration: \\(i)\")
+}
+
+var lyric = "Haters gonna"
+for _ in 1...5 {
+   lyric += "hate"
+}
 ```
 ####  While Loop:
 ```
