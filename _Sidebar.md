@@ -48,6 +48,9 @@
 ##### Build, Permissions, Info.Plist
 - [Permissions](Permissions)
 
+#### Testing
+- [UITesting](UITesting)
+
 #### SwiftUI Preview
 - [Previews](Previews)
 
