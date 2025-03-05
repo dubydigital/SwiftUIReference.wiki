@@ -1,6 +1,10 @@
-/// Create Test: 
-/// File > New > target. (Search for “test”) > choose:  
-/// [ ] Unit Testing Bundle
+## Create Test: 
+* File > New > target. (Search for “test”) > choose:  
+* Unit#  Testing Bundle
+
+### Tips: 
+* Refrain from adding libraries to testing target  
+
 
 ```
 import Testing
