@@ -18,10 +18,11 @@
 - [Buttons & Views](Buttons-&-Views)
 - [Image, Masking & Scroll](Images,-Masking-&-Scroll) 
 
-##### List, Grids & TableViews
+##### List, Grids, Tabs & TableViews
 - [List](List)
 - [LazyVGrid](LazyVGrid)
 - [LazyHGrid](LazyHGrid)
+- [Tabs](Tabs)
 
 
 ##### Network
