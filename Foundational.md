@@ -92,6 +92,41 @@ VStack {
 
 ## Generics 
 - Eliminates code duplication 
+
+### Example without Generics
+```
+func swapInts(_ a: inout Int, _ b: inout Int) {
+    let temp = a
+    a = b
+    b = temp
+}
+```
+
+### Example with Generics
+
+Instead, you can write one function that works for any type:
+```
+func swapValues<T>(_ a: inout T, _ b: inout T) {
+    let temp = a
+    a = b
+    b = temp
+}
+```
+
+Now you can swap Integers, Doubles, Strings, or any type without writing multiple functions!
+```
+var num1 = 10
+var num2 = 20
+swapValues(&num1, &num2) // Works for Int
+
+var str1 = "Hello"
+var str2 = "World"
+swapValues(&str1, &str2) // Works for String too!
+
+```
+
+
+---
 ```
 func driveHome<T: Drivable>(vehicle: T) {
 
