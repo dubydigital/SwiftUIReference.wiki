@@ -1,5 +1,13 @@
 # withCheckedContinuation
 
+⚙️ How it works:
+withCheckedContinuation gives you a Continuation object.
+You call .resume(returning:) or .resume(throwing:) on that object when your legacy async work finishes.
+The Swift runtime checks that the continuation is resumed exactly once.
+🔐 That’s why it’s called “checked” — Swift will crash in debug builds if you forget to resume it (helps catch bugs early).
+
+🧠 Why use it?
+Suppose you have this legacy code:
 ```
 func fetchData() async throws -> String {
     return try await withCheckedContinuation { continuation in
@@ -12,25 +20,11 @@ func fetchData() async throws -> String {
         }
     }
 }
-
-⚙️ How it works:
-withCheckedContinuation gives you a Continuation object.
-You call .resume(returning:) or .resume(throwing:) on that object when your legacy async work finishes.
-The Swift runtime checks that the continuation is resumed exactly once.
-🔐 That’s why it’s called “checked” — Swift will crash in debug builds if you forget to resume it (helps catch bugs early).
-
-🧠 Why use it?
-Suppose you have this legacy code:
-
-swift
-Copy
-Edit
+ 
 func loadData(completion: @escaping (String?, Error?) -> Void)
-You can modernize it like:
 
-swift
-Copy
-Edit
+//You can modernize it like:
+
 func loadData() async throws -> String {
     try await withCheckedContinuation { continuation in
         legacyLoadData { result, error in
