@@ -18,6 +18,10 @@
 - [Buttons & Views](Buttons-&-Views)
 - [Image, Masking & Scroll](Images,-Masking-&-Scroll) 
 
+
+##### Concurrency
+- [Concurrency](Concurrency)
+
 ##### List, Grids, Tabs & TableViews
 - [List](List)
 - [LazyVGrid](LazyVGrid)
