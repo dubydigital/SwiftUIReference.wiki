@@ -58,3 +58,19 @@ var countryCodes: [String: String] = [
 for (code, name) in countryCodes {
     print("\(code): \(name)")
 }```
+
+
+#### Filtering array: 
+
+```
+            let duplicatedArray:[MyStrcuct] = [....]
+
+            let uniqueArray = Dictionary(grouping: self.scans, by: { $0.uuid })
+                .compactMap { $0.value.first }
+            print("\n--------------\n sorted \n--------------\n ")
+            for  moo:myArray in uniqueArray {
+                print("\(moo.ear_tag_id ?? "No Ear Tag") | \(moo.created_at)  |cattle uuid: \(moo.uuid)   ")
+            }
+```
+
+
