@@ -48,8 +48,8 @@
 - [Text & Label](Text-&-Label)
 
 
-
 ##### [Navigation](Navigation)
+- [TabView](TabView)
 - [NavigationView](NavigationView)
 - [NavigationStack](NavigationStack)
 - [NavigationSplitView](NavigationSplitView)
