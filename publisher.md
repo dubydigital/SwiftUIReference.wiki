@@ -1,7 +1,45 @@
 # Combine/ Publisher/ .sink
 
+### ScanEvent.swift
 ```
-// Subscribe:
+public enum ScanEvent {
+    case started
+    case stopped
+    case objectDetected(ScanResult)
+    case error(String)
+}
+```
+
+### ScanEventManager
+```
+import Combine
+public class ScanEventManager {
+    public static let shared = ScanEventManager()
+    public let eventPublisher = PassthroughSubject<ScanEvent, Never>()
+    private init() {} // Singleton pattern
+    public func send(_ event: ScanEvent) {
+        eventPublisher.send(event)
+    }
+}
+```
+
+### How to use it internally: 
+```
+if let box = box, let image = image {
+    self.boundingBox = box
+    let result = ScanResult(image: image, timestamp: Date())
+    self.scannedResults.append(result)
+    self.scannedCount += 1
+
+    // Notify listeners
+    ScanEventManager.shared.send(.objectDetected(result))
+}
+```
+
+
+
+### Subscribe
+```
 import ObjectScanner
 import Combine
 
@@ -29,7 +67,7 @@ struct ContentView: View {
 }
 ```
 
-## Sample
+### Sample
 ```
 
 // Sample 
