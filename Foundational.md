@@ -61,6 +61,24 @@ Context
 - Just a type alias 
 ``context: UIViewControllerRepresentableContext<ScannerView>``
 
+> Context: 📦 What is UIViewControllerRepresentableContext<ScannerView>?
+In SwiftUI, when you wrap a UIViewController using UIViewControllerRepresentable, you work with a context that provides:
+- coordinator: A bridge between UIKit and SwiftUI
+- environment: Access to SwiftUI environment values like colorScheme, sizeCategory, etc.
+```
+func makeUIViewController(context: Context) -> MyScannerViewController {
+    let vc = MyScannerViewController()
+    vc.delegate = context.coordinator
+    return vc
+}
+// Using the alias:
+typealias Context = UIViewControllerRepresentableContext<ScannerView>
+// just makes this cleaner:
+func makeUIViewController(context: Context) -> UIViewController
+```
+
+
+
 ## Closures 
 () -> () = {} 
 #### 1. Basic Closure Declaration & Execution
