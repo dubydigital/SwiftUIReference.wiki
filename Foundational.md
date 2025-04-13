@@ -63,32 +63,86 @@ Context
 
 ## Closures 
 () -> () = {} 
-
+#### 1. Basic Closure Declaration & Execution
 ```
-
-{ (parameters) -> returnType in 
-	// statements
+let greet = {
+    print("Hello, world!")
 }
 
-// Function Sample
-func topStudentFilterF(student: Student) -> Bool {
-	return student.testScore > 80
+greet() // prints: Hello, world!
+
+```
+#### 2. Closure with Parameters and Return Value
+```
+let add: (Int, Int) -> Int = { a, b in
+    return a + b
 }
 
-// Closure Sample
-var topStudentFilter: (Student) -> Bool = { student in 
-	return student.testScore > 80
-} 
-
-// use
-Let topStudents = students.filter()
-
-
-// Common sample:
-VStack is a closure with optional parameters 
-VStack {
-} 
+let result = add(3, 5) // result = 8
 ```
+
+#### 3. Function Accepting a Closure
+```
+func performAction(_ action: () -> Void) {
+    action()
+}
+
+performAction {
+    print("Action performed!") // prints this
+}
+```
+
+#### 4. SwiftUI Button with Closure
+```
+struct ContentView: View {
+    var body: some View {
+        Button(action: {
+            print("Button tapped")
+        }) {
+            Text("Tap Me")
+        }
+    }
+}
+```
+#### 5. Passing a Closure to a Custom View
+```
+struct CustomButton: View {
+    let title: String
+    let onTap: () -> Void // closure passed in
+    
+    var body: some View {
+        Button(action: {
+            onTap()
+        }) {
+            Text(title)
+        }
+    }
+}
+
+// Usage:
+struct ParentView: View {
+    var body: some View {
+        CustomButton(title: "Say Hi") {
+            print("Hi from ParentView")
+        }
+    }
+}
+```
+#### 6. Async Function with Completion Closure
+```
+func fetchData(completion: @escaping (String) -> Void) {
+    DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+        completion("Data loaded")
+    }
+}
+
+// Call:
+fetchData { result in
+    print(result) // prints: Data loaded
+}
+```
+
+
 
 ## Generics 
 - Eliminates code duplication 
