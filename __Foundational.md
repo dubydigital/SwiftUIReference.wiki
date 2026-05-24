@@ -14,6 +14,7 @@ Both Create Objects
 ```
 
 ##### Struct
+ℹ️ \*Structs always get created and deleted, is more light weight \*
 - Value Type
 - Lightweight, ideal for views
 - Structs are copied 
@@ -21,6 +22,27 @@ Both Create Objects
  var myCarStruct = Car(2024)
  stolenCar = myCarStruct // makes a copy
 ```
+
+## ViewBuilders 
+- @ViewBuilder basically the open and close { } i.e. 
+`ZStack {  }` <br>
+`@ViewBuilder content: () -> Content`
+- Simple sample in action: 
+```
+ZStack {
+    GroceryItremList(...)
+        .onAppear(...)
+        .sheet(isPresented: $isShowingItemDetail) {...}
+        .alert(item: $viewModel.alertItem) {...}
+
+        if viewModel.isLoading{
+            LoadingView()
+        } else if viewModel.categoryItems.isEmpty {
+            EmptyState(message: "There are no items in this...)
+        }
+}
+```
+
 
 ## Array vs Set
 [Reference](https://www.youtube.com/watch?v=XTAziR-tY-A&t=3252s): 
