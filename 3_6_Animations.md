@@ -2,7 +2,22 @@
 
 Animations make state changes feel smooth and understandable.
 
-## Sample Topics
+## Sample:
+```
+VStack {
+            if viewModel.isSignedIn, !viewModel.currentUserId.isEmpty {
+                // signed in
+                accountView
+                    .transition(.move(edge: .trailing))
+            } else {
+                LoginView()
+                    .transition(.move(edge: .leading))
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: viewModel.isSignedIn)
+```
+
+ 
 
 ### Implicit animations
 Implicit animations attach animation behavior to state changes.

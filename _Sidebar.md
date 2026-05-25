@@ -1,18 +1,12 @@
 
 ### [🏠 Home](Home)
 
----
-[Appetizers Walkthrough Notes](https://github.com/dubydigital/SwiftUIFundamentals/wiki/Appetizers-Walkthrough-Notes)
-- [Model API](Model-API)
-- [Model](Model)
----
-##### Links
-- [🔗 External Resource](https://youtu.be/b1oC7sLIgpI?si=mnOQO0NKv3N8prTD)
-
----
 
 #### [1. Swift Fundamentals](1_SwiftLanguageFundamentals) 
 - [1.1 Syntax & Basics](1_1_SyntaxBasics)
+  - [Optionals ](1_1_Optionals)
+- [1.1.1 Loops](1_1_1_Loops)
+- [1.1.1 Model basics](1_1_1_ModelBasics)
 - [1.2 Value vs Reference Semantics](1_2_ValueVsReferenceSemantics)
 - [1.3 Memory Management](1_3_MemoryManagement)
 - [1.4 Protocol-Oriented Programming](1_4_ProtocolOrientedProgramming)
@@ -35,7 +29,12 @@
 - [3.2 State Management](3_2_StateManagement)
 - [3.3 Layout System](3_3_LayoutSystem)
 - [3.4 Navigation](3_4Navigation)
+  - [Navigation Sample](3_4_Navigation_Sample)
+  - [Tabs ](3_4_Navigation_Tabs)
 - [3.5 Lists & Data Rendering](3_5_ListsDataRendering)
+  - [Lists](3_5_List)
+  - [LazyHGrid](3_5_LazyHGrid)
+  - [LazyVGrid](3_5_LazyVGrid)
 - [3.6 Animations](3_6_Animations)
 - [3.7 Interoperability](3_7_Interoperability)
 - [3.8 Performance](3_8_Performance)

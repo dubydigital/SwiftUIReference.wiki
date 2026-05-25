@@ -2,7 +2,6 @@
 
 Threading and the main thread define where work runs and how to keep UI responsive.
 
-## Sample Topics
 
 ### UI thread rules
 UI changes should happen on the main thread to avoid glitches and race conditions.
