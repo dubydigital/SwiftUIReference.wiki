@@ -1,21 +1,13 @@
-# 3.1 SwiftUI Mental Model
+# 3.1 SwiftUI Views
 
 The SwiftUI mental model is that UI is a function of state.
 
-## Sample Topics
 
 ### Declarative UI
 You describe what the UI should look like, not every step to mutate it.
 
 ```swift
 Text(isLoggedIn ? "Welcome" : "Sign In")
-```
-
-### State drives rendering
-When state changes, SwiftUI recalculates affected view bodies.
-
-```swift
-@State private var count = 0
 ```
 
 ### Diffing
