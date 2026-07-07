@@ -293,9 +293,40 @@ struct OrigamiExpert: LeanguageModelSession.DynamicProfile {
     .onToolCall { state.queriedDatabase = true }
     }
 }
+
+
+// Define a tool that throws an Error: 
+actor FinalAnswerTool: Tool {
+    let name = "give_final_answer"
+    let description = "Provide a final answer after all work is complete" 
+    var output: String? 
+
+    @Generable struct Arguments {
+        var answer: String
+    }
+    func call(arguments: Arguments) async throws -> Never {
+        output = arguments.answer 
+        throw CancellationError()
+    }
+}
+
 ```
 
+####  Transcript Behavior
+```
+struct OrigamiExpert: LanguageeModelSession.DynamicProfile {
+    let state: OrigamiAppState
+    var body: some LanguageModelSession.DynamicProfile {
+        Profile {
+            Instructions("Answer questions about how to fold origami")
+            QueryOrigamiDatabaseTool()
+        }
+        .transcriptErrorHandlingPolicy(.preserveTranscript)
+    }
+}
 
+
+```
 
 
 
@@ -321,6 +352,14 @@ struct OrigamiExpert: LanguageModelSession.DynamicProfile {
     }
 }
 ```
+
+--- 
+### What's new Foundations
+https://developer.apple.com/videos/play/wwdc2026/241/ <br>
+Explore what's new in the Foundation Models framework. Learn how to access Private Cloud Compute, integrate third-party and open source models, and work with vision capabilities. Discover context management APIs, built-in semantic search, and powerful primitives for creating agentic experiences in your apps.
+
+- Faoundation Framework utilities
+- 
 
 
 --- 
