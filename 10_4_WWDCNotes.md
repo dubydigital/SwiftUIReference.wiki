@@ -359,8 +359,82 @@ https://developer.apple.com/videos/play/wwdc2026/241/ <br>
 Explore what's new in the Foundation Models framework. Learn how to access Private Cloud Compute, integrate third-party and open source models, and work with vision capabilities. Discover context management APIs, built-in semantic search, and powerful primitives for creating agentic experiences in your apps.
 
 - Faoundation Framework utilities
-- 
+- Dynamic Profiles
+- Evaluations Framework (integration with Foundation Framework)
 
+- Model updates
+    - better logic and tool calling 
+    - Cotext size and token counting
+    - Improved guardrails
+    - Vision capabilities 
+
+- System Tools
+    - Vision 2 native tools: BarcodeReaderTool, OCRTool (read text on images)
+    - SpotlightSearchTool: Retrieval-Augmented Generation 
+
+- Dynamic profiles| build agentic experiences 
+    - Declarative API
+    ```
+    struct CraftProfile: LanguageModelSession.DynamicProfile {
+        var body: some DynmaicProfile {
+            switch states.mode { 
+                case .craftAnalysis: 
+                    Profile {
+                        Instructions {
+                            """
+                            You are an expert craftig assistant. \ Record craft profject image analyses | using the recordImageAnalysis tool
+                            """
+                        }
+                        RecordImageAnalysisTool()
+                    }
+                case .brainstorm:
+                    Profile {
+                        Instructions {...}
+                        BrainstromRecordTool()
+                    }
+                        .model(states.privateCloudCompute)
+                        .reasoningLevel(.deep)
+            }            
+        }
+    }
+    ```
+- Evaluations
+    - Measures quality of inteligence framework 
+    - Prompt hill climbing 
+
+- Tooling  
+    - FMCLI can access ondevice model and PCC from terminal via fm <command>
+    - fm shell scripts can even summarize documents, describe information or generate content
+    - i.e. renaming image file name based on picture: 
+        ```
+        $ fm respond  \ 
+        --image IMG_1234.jpg \
+        --schema "$(fm schema object --name FileRename --string name)" \
+        | jq .name | xargs -I {} mv IMG_1234.jpeg ().jpeg
+        ```
+    - Ideal for Python as well: 
+    ```
+    # Foundation Models SDK for Python
+    import apple_fm_sdk as fm
+    model = fm.SystemLanguageModel()
+    
+    # Check the model's availability
+    is_available, reason = model.is_available()
+
+    if is_available: 
+        # Create a session 
+        session = fm.LanguageModelSession(model=model)
+
+        # Generate a response
+        response = await session.respond(prompt="Hello!")
+        print(response)
+    ```
+    - Checkout: Superchargescripting Integrate with Python 
+
+- Open Source | utilities package
+    - Foundation Models framework utilities 
+    - transcript management | skill integration | chat completions language model
+    - [MLX] [Foundation Models] [Core AI] * Claude * Gemini
 
 --- 
 ### Deprecations
