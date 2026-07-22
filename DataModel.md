@@ -21,3 +21,19 @@ struct Appetizer: Decodable {
 - Decodable when you receive
 - Encodable to update to server
 - Codable does both decode and encode
+
+#### Identifiable 
+Make sure to use identifiable and provide unique id: 
+
+```
+struct Appetizer: Decodable, Identifiable {
+    let id: Int
+    let name: String
+    let description: String
+    let price: Double
+    let imageURL: String
+    let calories: Int
+    let protiein: Int
+    let carbs: Int
+}
+```

@@ -6,6 +6,12 @@
 - [Navigation](Navigation)
 - [Playgrounds](Playgrounds)
 
+#### Views/ Stacks
+- [Stacks](Stacks)
+
+#### State management
+- [State Management](StateManagement)
+
 #### Text & Labels 
 - [TextLabels](TextLabels)
 
@@ -15,12 +21,18 @@
 #### Foundational
 - [AppLifeCycle](AppLifeCycle)
 
+#### Network 
+- [Basic Network](Basic_Network)
+
 #### Design Patterns
+- [Sample Patterns](SamplePatterns)
 - [pattern_publisher](pattern_publisher)
 - [Coordinator](Coordinator)
 
 #### Adnanced:
+- [Extensions](Extensions)
 - [UIKitBridge](UIKitBridge)
+
 
 #### 
 - [Previews](Previews)

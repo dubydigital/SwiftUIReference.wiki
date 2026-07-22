@@ -14,3 +14,8 @@
 ## Code Folding Ribbon 
 - Allows you to fold code 
 - Xcode Settings -> Editing -> Display -> [✔]Code Folding Ribbon
+
+
+## Safari tips
+#### Json Extensions:
+- Safari -> Extensions -> "JSON Peep "
