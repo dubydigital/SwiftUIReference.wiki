@@ -8,6 +8,9 @@
 
 #### Views/ Stacks
 - [Stacks](Stacks)
+- [Views](Views)
+- [Buttons](Buttons)
+- [List View Samples](ListViewSamples)
 
 #### State management
 - [State Management](StateManagement)

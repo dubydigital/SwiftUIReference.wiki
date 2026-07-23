@@ -1,4 +1,12 @@
 
+# Foundational 
+
+## Ternary Sample
+```
+ myBoolianValue ? 20 : 0
+```
+
+
 ## Classes vs Struct
 Both Create Objects 
 
