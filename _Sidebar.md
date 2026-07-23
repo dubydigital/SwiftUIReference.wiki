@@ -11,18 +11,21 @@
 
 #### State management
 - [State Management](StateManagement)
+- [Closure Lifetime](ClosureLifetime)
 
 #### Text & Labels 
 - [TextLabels](TextLabels)
 
-#### Data Model
+#### Data Model & Memory
 - [Data Model](DataModel)
+- [Cache](Cache)
 
 #### Foundational
 - [AppLifeCycle](AppLifeCycle)
 
 #### Network 
 - [Basic Network](Basic_Network)
+- [Download List Images](DownloadListImages)
 
 #### Design Patterns
 - [Sample Patterns](SamplePatterns)
