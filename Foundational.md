@@ -6,6 +6,10 @@
  myBoolianValue ? 20 : 0
 ```
 
+## SWiftUI Pros
+- Forms
+- Declarative
+
 
 ## Classes vs Struct
 Both Create Objects 

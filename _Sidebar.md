@@ -11,6 +11,8 @@
 - [Views](Views)
 - [Buttons](Buttons)
 - [List View Samples](ListViewSamples)
+- [Alert Samples](AlertSamples)
+- [Forms](Forms)
 
 #### State management
 - [State Management](StateManagement)
@@ -18,6 +20,7 @@
 
 #### Text & Labels 
 - [TextLabels](TextLabels)
+- [String Extensions](StringExtensions)
 
 #### Data Model & Memory
 - [Data Model](DataModel)
@@ -35,7 +38,7 @@
 - [pattern_publisher](pattern_publisher)
 - [Coordinator](Coordinator)
 
-#### Adnanced:
+#### Advanced:
 - [Extensions](Extensions)
 - [UIKitBridge](UIKitBridge)
 

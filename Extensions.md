@@ -1,2 +1,4 @@
 # Extensions
 
+
+- [String Extensions](StringExtensions)
