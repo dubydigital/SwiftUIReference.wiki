@@ -17,6 +17,7 @@
 #### State management
 - [State Management](StateManagement)
 - [Closure Lifetime](ClosureLifetime)
+- [EnvironmentObject](EnvironmentObject)
 
 #### Text & Labels 
 - [TextLabels](TextLabels)

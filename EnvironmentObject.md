@@ -1,0 +1,29 @@
+# Environment Ovject 
+
+### Sample 
+
+
+
+Order Class
+```
+import Foundation
+internal import Combine
+
+final class Order: ObservableObject {
+    @Published var items: [Appetizer] = []
+}
+```
+
+Our main app class
+```
+@main
+struct AppetizersApp: App {
+    var order = Order() // <--- our environment object    
+    var body: some Scene {
+        WindowGroup {
+            AppetizerTabView().environmentObject(order)
+        }
+    }
+}
+```
+Child Class using environment object
