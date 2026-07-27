@@ -80,3 +80,20 @@ struct MockData {
     static let orderItems = [orderItem1]
 }
 ```
+
+### Sample to extend the LineSeparator all the way: 
+```
+List(viewModel.appetizers, id: \.id) { appetizer in
+                    AppetizerListCell(appetizer: appetizer)
+//                        .listRowSeparator(.hidden)
+                        .alignmentGuide(.listRowSeparatorLeading) { dimensions in
+                                   dimensions[.leading]
+                               }
+                        .listRowSeparatorTint(.brandPrimary)
+                        .onTapGesture {
+                            print("tapGesture")
+                            viewModel.isShowingDetail = true
+                            viewModel.selectedAppetizer = appetizer
+                        }
+                }
+```

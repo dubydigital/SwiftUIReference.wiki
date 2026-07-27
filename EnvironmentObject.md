@@ -1,7 +1,6 @@
 # Environment Ovject 
 
-### Sample 
-
+## Sample 
 
 
 Order Class
@@ -26,4 +25,14 @@ struct AppetizersApp: App {
     }
 }
 ```
+
 Child Class using environment object
+
+
+## Sample Add Environment object to a preview: 
+```
+#Preview {
+    OrderView()
+        .environmentObject(Order()) // <-- Add here
+}
+```
