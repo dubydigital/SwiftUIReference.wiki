@@ -1,6 +1,39 @@
-# Alert Samples
+# Alert | Progress Views
 
 ## Simple Sample alert
+```
+ZStack {
+     ProgressView("Loading...")
+                .progressViewStyle(CircularProgressViewStyle(tint: .brandPrimary))
+                .scaleEffect(1.5)
+}
+```
+
+```
+struct ActivityIndicator: UIViewRepresentable {
+    func makeUIView(context: Context) -> UIActivityIndicatorView {
+        let activityIndicatorView = UIActivityIndicatorView(style: .large)
+        activityIndicatorView.color = .brandPrimary
+        activityIndicatorView.startAnimating()
+        return activityIndicatorView
+    }
+    func updateUIView(_ uiView: UIActivityIndicatorView, context: Context) {
+        //
+    }
+}
+struct LoadingView: View {
+    var body: some View {
+        ZStack {
+            Color(.systemBackground)
+                .ignoresSafeArea(.all)            
+//            ActivityIndicator()            
+            ProgressView()
+                .progressViewStyle(CircularProgressViewStyle(tint: .brandPrimary))
+        }
+    }
+}
+```
+
 
 ### Alert Item 
 ```

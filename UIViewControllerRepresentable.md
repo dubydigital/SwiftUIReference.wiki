@@ -1,6 +1,18 @@
 # UIViewControllerRepresentable 
 Sample
 
+## Coordinators
+Help communicate between Swift and SwiftUI
+```
+    SwiftUI View
+        ^
+    Coordinator
+        ^
+    UIViewController
+```
+
+
+
 ## Our SwiftUI: UIViewControllerRepresentable
 ```
 import SwiftUI
@@ -32,7 +44,6 @@ struct LazyLoadingTableView: UIViewControllerRepresentable {
 ```
 import Foundation
 import UIKit
-
 
 
 // MARK: - Model for the API

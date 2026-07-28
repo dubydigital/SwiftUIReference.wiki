@@ -1,13 +1,49 @@
 # State Management
 
+## @State
 - @State — locally owned view state
+- A property wrapper typethat can read and write a value managed by SwiftUI
+- View is invalidated when value changes, view struct is re-drawn
+
+## @Binding
 - @Binding — a reference-like connection to state owned elsewhere
+- A property wrapper type that can read and write a value owned by a source of truth
+```
+// Child view
+struct ChildView:UIViewControllerRepresentable {
+    @binding var myBindingVar: String
+}
+
+// Parent View
+struct ParentView: View {
+    @StateObject var viewModel = ParentViewModel()
+    var body: some View {
+        ChildView(myBindingVar: $viewModel.bindingVar )
+    }
+}
+```
+
+
+## @StateObject 
 - @StateObject — a view-owned observable reference object
+
+## @ObservedObject 
 - @ObservedObject — observes an object owned elsewhere
+
+## @EnvironmentObject
 - @EnvironmentObject — observes shared data provided through the environment
+
+## @Published 
 - @Published — publishes changes from an ObservableObject
+
+
+## - @Observable 
+— the newer Observation framework approach
+
+## ObservableObject 
 - ObservableObject — a Combine-era protocol for observable reference models
-- @Observable — the newer Observation framework approach
+
+
 
 
 #### Sample View Model 

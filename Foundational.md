@@ -11,6 +11,7 @@
 - Declarative
 - Async Awit for network calls
 - Async Image for lazy loading etc.
+- system images
 
 
 ## Classes vs Struct

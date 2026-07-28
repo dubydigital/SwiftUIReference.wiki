@@ -3,7 +3,6 @@
 Sample of Binding. Essentially a parent classs has a Variable that can be controlled by the child class.  In order for that to happen, the child class must have the same variable but marked as @Binding.  When Child class manipulate the variable that is bound to the parent class, it will modify the parent classs variable.
 
 
-
 ### My Parent Class
 ```
 struct AppetizerListView: View {
@@ -60,4 +59,38 @@ struct MyChildClass: View {
     MyChildClass(appetizer: MockData.sampleAppetizer, isShowingDetail: .constant(false))
 }
 
+```
+
+## Binding in a ViewModel Sample
+
+```
+import SwiftUI
+final class FrameworkDetailViewModel: ObservableObject {
+    var framework: Framework
+    var isShowingDetailView: Binding<Bool>  // <-- 1. Binding
+    
+    init(framework: Framework, isShowingDetailView: Binding<Bool>) { // <-- 2. Initializer
+        self.framework = framework
+        self.isShowingDetailView = isShowingDetailView // <-- 3. Binding
+    }
+}
+```
+
+How it's used: 
+```
+import SwiftUI
+
+struct FrameworkDetailView: View {
+    @ObservedObject var viewModel: FrameworkDetailViewModel // <-- ObservedObject our ViewModel
+    
+    var body: some View {
+        VStack {
+            // Use wrappedValue for the binding '$viewModel.isShowingDetailView.wrappedValue'
+            DismissButtonView(isShowingDetailView: $viewModel.isShowingDetailView.wrappedValue)
+        
+            Spacer()
+            FrameworkTitleView(frameWork: viewModel.framework)
+        }
+    }
+}
 ```

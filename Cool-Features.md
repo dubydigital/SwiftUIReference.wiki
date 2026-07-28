@@ -1,11 +1,39 @@
-# Automatic Grammar Agreement 
+# Cool Features
+
+
+## Using Link to Safari
+```
+ VStack {
+        Link(destination: URL(string: viewModel.framework.urlString) ?? URL(string: "www.apple.com")! ) {
+            AFButton(title: "Learn More")
+        }
+    }
+```
+alternative: 
+```
+@State var isShowingSafariView = false
+... 
+ VStack {
+            Button {
+                 isShowingSafariView = true
+            } label: {
+                AFButton(title: "Learn More")
+            }
+    }
+    .sheet(isPresented: $viewModel.isShowingSafariView, content: {
+            SafariView(url: URL(string: viewModel.framework.urlString) ?? URL(string: "www.apple.com")!)
+        })
+        // can use .sheet or .fullScreenCover
+```
+
+## Automatic Grammar Agreement 
 - available for some languages
 
 ```
 Text("^[\(count) Person](inflect: true)").padding()
 ```
 
-## Sample Usecase: 
+### Sample Usecase: 
 ```
 import SwiftUI
 

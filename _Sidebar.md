@@ -11,7 +11,7 @@
 - [Views](Views)
 - [Buttons](Buttons)
 - [List View Samples](ListViewSamples)
-- [Alert Samples](AlertSamples)
+- [Alert | ProgressViews](AlertSamples)
 - [Forms](Forms)
 
 #### Modifiers
@@ -25,9 +25,9 @@
 - [Closure Lifetime](ClosureLifetime)
 - [EnvironmentObject](EnvironmentObject)
 
-#### Text | Labels  
+#### Text | Labels | Strings
 - [Text & Labels | Focus States](TextLabels)
-- [String Extensions](StringExtensions)
+- [Strings & String Extensions](StringExtensions)
 
 #### Data Model & Memory
 - [Data Model](DataModel)
@@ -55,9 +55,9 @@
 - [Concurrency](Concurrency)
 - [AsyncImage](AsyncImage)
 
-
 #### Bonus Topics
 - [Previews](Previews)
 - [Themes](Themes)
 - [Tips & Tricks](TipsTricks)
 - [Cool Freatures](Cool-Features)
+- [Regular Expression](RegEx)

@@ -1,7 +1,18 @@
 
 # String Extensions
 
-#### Email validation String Extension
+## String Interpolation sample
+```
+let name = "Alice"
+let age = 28
+
+let greeting = "Hello, my name is \(name) and I am \(age) years old."
+print(greeting) 
+// Prints: Hello, my name is Alice and I am 28 years old.
+
+```
+
+## Email validation String Extension
 
 ```
 import Foundation
