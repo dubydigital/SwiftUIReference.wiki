@@ -9,6 +9,8 @@
 ## SWiftUI Pros
 - Forms
 - Declarative
+- Async Awit for network calls
+- Async Image for lazy loading etc.
 
 
 ## Classes vs Struct

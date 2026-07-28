@@ -46,12 +46,14 @@
 - [Coordinator](Coordinator)
 
 #### Advanced:
+- [Safe Unrwapping | Optional binding](SafeUnwrapping)
 - [Extensions](Extensions)
 - [UIKitBridge](UIKitBridge)
 - [Persistence](Persistence)
 
 #### Concurency
 - [Concurrency](Concurrency)
+- [AsyncImage](AsyncImage)
 
 
 #### Bonus Topics
