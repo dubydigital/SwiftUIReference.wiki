@@ -1,36 +1,41 @@
 # Welcome
 
 # iOS Development Knowledge Base
- 
 
-<div style="display: flex; gap: 20px;">
-  <div style="flex: 1;">
+<table>
+  <tr>
+    <td valign="top">
 
-#### Basics
-* [Foundational](Foundational)
-* [Foundational](Foundational)
-* [Stacks](Stacks)
-* [Navigation](Navigation)
-* [Playgrounds](Playgrounds)
+### Basics
 
-  </div>
-  <div style="flex: 1;">
+- [Foundational](Foundational)
+- [Foundational](Foundational)
+- [Stacks](Stacks)
+- [Navigation](Navigation)
+- [Playgrounds](Playgrounds)
 
-#### Views/ Stacks
-* [Stacks](Stacks)
-* [Views](Views)
-* [Buttons](Buttons)
-* [List View Samples](ListViewSamples)
-* [Alert Samples](AlertSamples)
-* [Forms](Forms)
+    </td>
+    <td valign="top">
 
-  </div>
-<div style="flex: 1;">
+### Views / Stacks
 
-#### Advanced:
-* [Safe Unrwapping | Optional binding](SafeUnwrapping)
-* [Extensions](Extensions)
-* [UIKitBridge](UIKitBridge)
-* [Persistence](Persistence)
-</div>
-</div>
+- [Stacks](Stacks)
+- [Views](Views)
+- [Buttons](Buttons)
+- [List View Samples](ListViewSamples)
+- [Alert Samples](AlertSamples)
+- [Forms](Forms)
+
+    </td>
+    <td valign="top">
+
+### Advanced
+
+- [Safe Unwrapping / Optional Binding](SafeUnwrapping)
+- [Extensions](Extensions)
+- [UIKit Bridge](UIKitBridge)
+- [Persistence](Persistence)
+
+    </td>
+  </tr>
+</table>
