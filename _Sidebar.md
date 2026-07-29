@@ -3,8 +3,8 @@
 
 #### Basics
 - [Foundational](Foundational)
-- [Navigation](Navigation)
 - [Playgrounds](Playgrounds)
+- [Optional binding | Safe Unrwapping](SafeUnwrapping)
 
 #### Views/ Stacks
 - [Stacks](Stacks)
@@ -17,8 +17,10 @@
 #### Modifiers
 - [Modifiers](Modifiers)
 
-#### Navigation 
+#### Navigation | Pickers
+- [Navigation](Navigation)
 - [Tabs](Tabs)
+- [Pickers](Pickers)
 
 #### State management
 - [State Management](StateManagement)
@@ -46,7 +48,6 @@
 - [Coordinator](Coordinator)
 
 #### Advanced:
-- [Safe Unrwapping | Optional binding](SafeUnwrapping)
 - [Extensions](Extensions)
 - [UIKitBridge](UIKitBridge)
 - [Persistence](Persistence)

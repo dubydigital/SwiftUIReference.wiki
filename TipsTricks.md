@@ -8,6 +8,9 @@
 #### Xcode Code Collapse 
 - ⌥ Option + ⌘ Command + ← Left Arrow
 
+#### Xcode align text
+- control i
+
 #### Xcode Network Link Conditioner
 - How to Install and Use Network Link ConditionerDownload Additional Tools: Open Xcode, navigate to the top menu bar, and click Xcode > Open Developer Tools > More Developer Tools.
 - Find the package: Log in with your Apple ID and search for "Additional Tools for Xcode" that matches your Xcode version.
@@ -16,7 +19,6 @@
 
 #### XCode Simulator
 - Turn to Darkmode:  Sift + Command + A
-
 
 #### VSCode preview
 - PReview .md files:  Sift + Command + V

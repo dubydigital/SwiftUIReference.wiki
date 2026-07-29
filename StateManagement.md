@@ -26,27 +26,104 @@ struct ParentView: View {
 
 ## @StateObject 
 - @StateObject — a view-owned observable reference object
+- Property wrapper type that instantiates an observable object
+- SwiftUI creates new instance of teh object only once for each instance of the structure that declares the object
 
 ## @ObservedObject 
 - @ObservedObject — observes an object owned elsewhere
+- Unlike StateObject, ObservedObjec will be destroyed and created each time. 
+- Use this when you are passing in a viewModel for example which you don't instantiate.  I.e. 
+```
+
+struct DetailView: View {
+    @ObservedObject var viewModel: FrameworkDetailViewModel
+    var body: some View {
+        VStack {
+            ...
+        }
+    }
+}
+```
+Parent View creates the object and pass it to the ChildView with an ObserveObject parameter
+```
+struct MyParenentView: View {
+     @StateObject var viewModel = ParentViewModel()
+     var body: some View {
+        DetailView(viewModel: viewModel) <--  Pass in a viewModel here to the DetailView with the ObservedObject viewModel 
+     }
+}
+
+```
 
 ## @EnvironmentObject
 - @EnvironmentObject — observes shared data provided through the environment
+- Usually sits much higher i.e. App level @main
+- Solves having to keep passing a binding object
+```
+@main
+struct MyApp: App {
+    var myEnvObject = MyEnvObject()
+    WindowGroup {
+        MyChildView().environmentObject(myEnvObject)
+    }
+}
+```
+- Children should be able to access the environment object via: 
+```
+struct MyChildView: View {
+    @EnvironmentObject var myEnvObject:MyEnvObject 
+
+    var body: some View {
+        Text(myEnvObject.name)
+    }
+}
+```
 
 ## @Published 
 - @Published — publishes changes from an ObservableObject
 
-
-## - @Observable 
-— the newer Observation framework approach
-
 ## ObservableObject 
 - ObservableObject — a Combine-era protocol for observable reference models
+- A type of object with a publisher that emits before the object has changed
+```
+class MyObservableObjectViewModel: ObservableObject {
+    @Published var name: String. // <-- Must mark as @Published
+    ...
+}
+// Class observing the Observable Object
+struct MyObservingView: View {
+
+    @StateObject var viewModel = MyObservableObjectViewModel()
+
+    var body: some View {
+        Text(viewModel.name)
+    }
+}
+```
+
+## @Observable 
+
+- The NEWER Observation framework approach
+- Alternative to ObservableObject @Publish
+
+#### Old Way
+```
+import SwiftUI
+class MyViewModel: ObservableObject {
+    @Published var name: String
+}
+```
+#### New Way
+```
+import SwiftUI
+import Observation // <--  Add
+@Observable class MyViewModel {
+    var name: String = ""
+}
+```
 
 
-
-
-#### Sample View Model 
+## Sample View Model 
 ```
 import Foundation
 import SwiftUI
