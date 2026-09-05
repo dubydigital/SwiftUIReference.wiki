@@ -112,6 +112,12 @@ import SwiftUI
 class MyViewModel: ObservableObject {
     @Published var name: String
 }
+
+struct MyChildView: View {
+    @StateObject var vieModel = MyViewModel(name: Kimbo)
+    ... 
+    Text(viewModel.name)
+}
 ```
 #### New Way
 ```
@@ -119,6 +125,10 @@ import SwiftUI
 import Observation // <--  Add
 @Observable class MyViewModel {
     var name: String = ""
+}
+
+struct MyChildView: View {
+    var vieModel = MyViewModel(name: Kimbo)
 }
 ```
 

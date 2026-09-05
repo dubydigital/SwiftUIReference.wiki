@@ -11,8 +11,11 @@
 - [Views](Views)
 - [Buttons](Buttons)
 - [List View Samples](ListViewSamples)
-- [Alert | ProgressViews](AlertSamples)
+- [Alert, ProgressViews](AlertSamples)
 - [Forms](Forms)
+
+#### UIView Components
+- [Carousel](UIComponentCarousel) 
 
 #### Modifiers
 - [Modifiers](Modifiers)
@@ -28,7 +31,7 @@
 - [EnvironmentObject](EnvironmentObject)
 
 #### Text | Labels | Strings
-- [Text & Labels | Focus States](TextLabels)
+- [Text, Labels & Focus States](TextLabels)
 - [Strings & String Extensions](StringExtensions)
 
 #### Data Model & Memory
@@ -48,6 +51,7 @@
 - [Coordinator](Coordinator)
 
 #### Advanced:
+- [Protocol](Protocol)
 - [Extensions](Extensions)
 - [UIKitBridge](UIKitBridge)
 - [Persistence](Persistence)

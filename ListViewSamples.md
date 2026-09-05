@@ -1,10 +1,49 @@
 # ListView Samples
 
+
+## Sample 1 Simple: 
+```
+
+let sampleArr = ["Terms", "xplain", "hardware check", "hardware select", "Voice download"]
+ var body: some View {
+    List {
+        ForEach(sampleArr, id: \.self) { name in
+            Text(name)
+        }
+    }
+    .listStyle(.sidebar)
+    .cornerRadius(20)
+    .padding(.bottom, 50)
+    .padding(.leading, 20)
+    .padding(.trailing, 20)
+    .padding(.top, 20)
+ }
+```
+
+
+## Sample 2
 Sample of Listview that 
 1. Disables ListView 
 2. Blurs Navigation 
 
 ```
+// CODABLE Can use to parse
+// - Tpye alias
+// - Decodable when you receive
+// - Encodable to update to server
+// - Codable does both decode and encode
+
+nonisolated struct Appetizer: Decodable, Identifiable {
+    let id: Int
+    let name: String
+    let description: String
+    let price: Double
+    let imageURL: String
+    let calories: Int
+    let protein: Int
+    let carbs: Int
+}
+
 NavigationView { 
                 List(viewModel.appetizers, id: \.id) { appetizer in
                     AppetizerListCell(appetizer: appetizer)
@@ -97,3 +136,6 @@ List(viewModel.appetizers, id: \.id) { appetizer in
                         }
                 }
 ```
+
+### For Async Image used in list checkout
+- [AsyncImage](AsyncImage)
