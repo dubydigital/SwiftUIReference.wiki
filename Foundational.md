@@ -63,7 +63,7 @@ ZStack {
 [Reference](https://www.youtube.com/watch?v=XTAziR-tY-A&t=3252s): 
 
 - Array can have the same values and always right order
-- Sets haven duplicates, unordered, best performance 
+- Sets NO duplicates, unordered, best performance 
 
 ```
 Var students: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
