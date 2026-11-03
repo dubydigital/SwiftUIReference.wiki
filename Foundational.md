@@ -8,7 +8,7 @@
 
 ## SWiftUI Pros
 - Forms
-- Declarative
+- Declarative or (MV Model View Pattern) @State driven
 - Async Awit for network calls
 - Async Image for lazy loading etc.
 - system images
