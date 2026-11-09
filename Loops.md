@@ -1,5 +1,52 @@
 # Loops Recursive
 
+
+## Loop Through Array
+```
+for val in myArray {
+    //print(val)
+}
+```
+
+## Loop through 100 and display random values 100 times
+```
+for i in 1...100 {
+    //print("\(i). \(displayRandomValue())")
+}
+```
+## Basic Dictionary
+```
+let myDict:NSDictionary =  ["Nepal": "Kathmandu", "Italy": "Rome", "England": "London"]
+print(myDict)
+```
+
+
+## Enumeration sample:
+```
+enum StudentCustomEnum {
+    case languageCase
+    case emojiCase
+    case flagCase
+}
+
+// Can be used as: 
+switch value {
+    case .languageCase:
+        // do something
+
+    case .emojiCase:
+        // do something
+    
+    case .flagCase:
+        // do something
+}
+    
+```
+
+
+
+
+
 ## 1. Standard SwiftUI Loops (ForEach)
 To loop in SwiftUI, the collection elements must either conform to Identifiable or be given a unique identifier keypath (typically \.self).
 

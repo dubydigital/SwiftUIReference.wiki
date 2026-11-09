@@ -65,7 +65,12 @@ ZStack {
 - Array can have the same values and always right order
 - Sets NO duplicates, unordered, best performance 
 
+
+### Basic Array
 ```
+var myArray: Array<String> = ["1", "2", "3","4","5","6","7","8"]
+```
+
 Var students: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
 
 // overlap
