@@ -1,313 +1,348 @@
 
 # Foundational 
 
+## 1. Operators
+| Symbol | Info |
+|---|---|
+| + | Addition
+| - | Subtraction
+| / | Division
+| < | Less than
+| > | Greater than
+| == | Equals
+| != | Not equal
+| ! | Not or Force unwrap (postfix)
+| && | And
+| ? : | Ternary conditional
+| ... | Closed range (inclusive)
+| ..<   | Half-open range (excludes upper bound)
+| ===	| Reference identity (same class instance)
+| !==	| Reference non-identity
+| &	| In-out argument (&value)
+| ->	| Function return type
+| as?	| Conditional type cast
+| as!	| Forced type cast
+| is	| Type checking
+
 ## Ternary Sample
 ```
  myBoolianValue ? 20 : 0
 ```
+## 2. SwiftUI Advantages
 
-## SWiftUI Pros
-- Forms
-- Declarative or (MV Model View Pattern) @State driven
-- Async Awit for network calls
-- Async Image for lazy loading etc.
-- system images
+- **Declarative UI:** Views automatically update when state changes.
+- **State management:** `@State`, `@Binding` and `@Observable`.
+- **Forms:** Built-in form controls and layouts.
+- **Concurrency:** `async/await` for asynchronous operations.
+- **AsyncImage:** Asynchronous remote image loading.
+- **SF Symbols:** Built-in system icons.
 
 
-## Classes vs Struct
+## 3. Class vs. Struct
 Both Create Objects 
+| Class | Struct |
+|---|---|
+| Reference type | Value type/Lightweigh |
+| Ideal for shared identity | Ideal for models and SwiftUI views |
+| Shares references | Independent value semantics |
+| Supports inheritance | No inheritance |
+| Supports method overriding | No method overriding |
 
-##### Classes 
-- Reference Type i.e. shared document 
-- Has Inheritance, can sublclass
-- Can override function
-```
- var myCar = Car(2024)
- stolenCar = myCar 
- stolenCar.color = .red
- // myCar is now also .red 
+
+### Key Architectural Differences
+| Feature | UIKit | SwiftUI |
+|---|---|---|
+| Programming Style	| Imperative (you tell the UI how and when to update)	| Declarative (you describe what the UI should look like for a given state)| 
+| Core Pattern	| MVC (Model-View-Controller)	| MV (Model-View) or MVVM | 
+| Data Flow	| Manual via Delegates, Closures, or NotificationCenter	| Automatic via Property Wrappers (@State, @Binding, @Observable)| 
+| View Types | Heavyweight classes (UIView, UIViewController)	| Lightweight, disposable value types (struct conforming to View)| 
+
+
+**Class — Shared Reference**
+
+```swift
+class Car {
+    var color = "Blue"
+}
+
+let car1 = Car()
+let car2 = car1
+car2.color = "Red"
+
+// car1.color is now "Red"
 ```
 
-##### Struct
-ℹ️ \*Structs always get created and deleted, is more light weight \*
-- Value Type
-- Lightweight, ideal for views
-- Structs are copied 
-```
- var myCarStruct = Car(2024)
- stolenCar = myCarStruct // makes a copy
+**Struct — Value Semantics**
+
+```swift
+struct Car {
+    var color = "Blue"
+}
+
+var car1 = Car()
+var car2 = car1
+car2.color = "Red"
+
+// car1.color remains "Blue"
 ```
 
-## ViewBuilders 
-- @ViewBuilder basically the open and close { } i.e. 
-`ZStack {  }` <br>
-`@ViewBuilder content: () -> Content`
-- Simple sample in action: 
-```
-ZStack {
-    GroceryItremList(...)
-        .onAppear(...)
-        .sheet(isPresented: $isShowingItemDetail) {...}
-        .alert(item: $viewModel.alertItem) {...}
+**Key:** Classes share object references. Structs have independent value semantics, even when Swift optimizes copying.
 
-        if viewModel.isLoading{
-            LoadingView()
-        } else if viewModel.categoryItems.isEmpty {
-            EmptyState(message: "There are no items in this...)
-        }
+## 4. @ViewBuilder
+
+A result builder that allows multiple views and conditional statements to be declared within a view-producing closure.
+
+```swift
+@ViewBuilder
+var content: some View {
+    if isLoading {
+        ProgressView()
+    } else if items.isEmpty {
+        ContentUnavailableView("No Items", systemImage: "tray")
+    } else {
+        ItemListView()
+    }
 }
 ```
 
+Containers such as `VStack`, `HStack` and `ZStack` use `@ViewBuilder` for their content closures.
 
-## Array vs Set
-[Reference](https://www.youtube.com/watch?v=XTAziR-tY-A&t=3252s): 
+## 5. Array vs. Set
 
-- Array can have the same values and always right order
-- Sets NO duplicates, unordered, best performance 
+| Array | Set |
+|---|---|
+| Ordered | Unordered |
+| Allows duplicates | Unique elements |
+| Index-based access | Fast average lookup |
+| Preserves insertion order | No guaranteed order |
 
+**Array**
 
-### Basic Array
-```
-var myArray: Array<String> = ["1", "2", "3","4","5","6","7","8"]
-```
-
-Var students: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
-
-// overlap
-var students1: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
-var students2: set = [“Mark”, “Megan”, “Maggie”, “Maeve”]
-
-let experiencedDevs = students1.intersection(students2)
-
-// Subract 
-Let jrSwiftDev = students1.subtracting(student2)
-
-// Disjoint
-Returns true if no overlap
-student1.isDisjoint(with: student2) 
-
-// Union
-// Exclusive 
-
-// Subset 
-swiftUIDevs.isSubset(of: swiftDevs) 
-
-// Superset
-
-// Insert, Delete, Find
-swiftDev.insert(“Rudeboy”)
+```swift
+var numbers = [1, 2, 3, 3]
+numbers.append(4)
 ```
 
-## TidBits
-Context 
-- Just a type alias 
-``context: UIViewControllerRepresentableContext<ScannerView>``
+**Set**
 
-> Context: 📦 What is UIViewControllerRepresentableContext<ScannerView>?
-In SwiftUI, when you wrap a UIViewController using UIViewControllerRepresentable, you work with a context that provides:
-- coordinator: A bridge between UIKit and SwiftUI
-- environment: Access to SwiftUI environment values like colorScheme, sizeCategory, etc.
+```swift
+var devs: Set = ["Mark", "Megan", "Maeve"]
+var seniors: Set = ["Mark", "Maggie"]
 ```
-func makeUIViewController(context: Context) -> MyScannerViewController {
-    let vc = MyScannerViewController()
+
+**Set Operations**
+
+```swift
+devs.intersection(seniors)          // Common elements
+devs.union(seniors)                 // All unique elements
+devs.subtracting(seniors)          // Only in devs
+devs.symmetricDifference(seniors)  // In either, not both
+devs.isDisjoint(with: seniors)     // No overlap?
+devs.isSubset(of: seniors)         // devs contained in seniors?
+devs.isSuperset(of: seniors)       // devs contains all seniors?
+
+devs.insert("Rudeboy")
+devs.remove("Mark")
+devs.contains("Maeve")             // true
+```
+
+
+## 6. Context — UIKit Integration
+
+`Context` is a type alias provided by `UIViewControllerRepresentable`.
+
+```swift
+typealias Context =
+    UIViewControllerRepresentableContext<ScannerView>
+```
+
+Provides:
+
+- **Coordinator:** Communication between UIKit and SwiftUI.
+- **Environment:** Access to SwiftUI environment values.
+- **Transaction:** Information about the current SwiftUI update.
+
+```swift
+func makeUIViewController(context: Context)
+    -> ScannerViewController {
+
+    let vc = ScannerViewController()
     vc.delegate = context.coordinator
     return vc
 }
-// Using the alias:
-typealias Context = UIViewControllerRepresentableContext<ScannerView>
-// just makes this cleaner:
-func makeUIViewController(context: Context) -> UIViewController
 ```
 
+## 7. Closures
 
+A closure is a self-contained block of executable code that can be stored or passed around.
 
-## Closures 
-() -> () = {} 
-#### 1. Basic Closure Declaration & Execution
+**Syntax**
+
+```swift
+() -> Void                   // No parameters or return
+(Int, Int) -> Int            // Two Ints, returns Int
 ```
-let greet = {
-    print("Hello, world!")
-}
 
-greet() // prints: Hello, world!
+**Basic Closure**
 
+```swift
+let greet = { print("Hello!") }
+greet()
 ```
-#### 2. Closure with Parameters and Return Value
-```
+
+**Parameters and Return Value**
+
+```swift
 let add: (Int, Int) -> Int = { a, b in
-    return a + b
+    a + b
 }
 
-let result = add(3, 5) // result = 8
+add(3, 5) // 8
 ```
 
-#### 3. Function Accepting a Closure
-```
+**Function Accepting a Closure**
+
+```swift
 func performAction(_ action: () -> Void) {
     action()
 }
 
 performAction {
-    print("Action performed!") // prints this
+    print("Done!")
 }
 ```
 
-#### 4. SwiftUI Button with Closure
-```
-struct ContentView: View {
-    var body: some View {
-        Button(action: {
-            print("Button tapped")
-        }) {
-            Text("Tap Me")
-        }
-    }
+**SwiftUI Button Closure**
+
+```swift
+Button("Tap Me") {
+    print("Tapped")
 }
 ```
-#### 5. Passing a Closure to a Custom View
-```
+
+**Custom View with Closure**
+
+```swift
 struct CustomButton: View {
     let title: String
-    let onTap: () -> Void // closure passed in
-    
+    let onTap: () -> Void
+
     var body: some View {
-        Button(action: {
-            onTap()
-        }) {
-            Text(title)
-        }
+        Button(title, action: onTap)
     }
 }
 
-// Usage:
-struct ParentView: View {
-    var body: some View {
-        CustomButton(title: "Say Hi") {
-            print("Hi from ParentView")
-        }
-    }
+// Usage
+CustomButton(title: "Hello") {
+    print("Tapped")
 }
 ```
-#### 6. Async Function with Completion Closure
-```
+
+**@escaping Completion Closure**
+
+Used when a closure executes after the function returns.
+
+```swift
 func fetchData(completion: @escaping (String) -> Void) {
-    DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+    DispatchQueue.global().async {
         completion("Data loaded")
     }
 }
 
-// Call:
 fetchData { result in
-    print(result) // prints: Data loaded
+    print(result)
 }
 ```
 
+**Key:** `@escaping` allows a closure to outlive the function call. Modern Swift often uses `async/await` instead of completion handlers.
 
+## 8. Generics
 
-## Generics 
-- Eliminates code duplication 
+Generics allow reusable, type-safe code without duplication.
 
-### Example without Generics
-```
-func swapInts(_ a: inout Int, _ b: inout Int) {
-    let temp = a
-    a = b
-    b = temp
-}
-```
+**Generic Swap**
 
-### Example with Generics
-
-Instead, you can write one function that works for any type:
-```
+```swift
 func swapValues<T>(_ a: inout T, _ b: inout T) {
     let temp = a
     a = b
     b = temp
 }
+
+var x = 10
+var y = 20
+swapValues(&x, &y)
 ```
 
-Now you can swap Integers, Doubles, Strings, or any type without writing multiple functions!
+`T` is a placeholder for any type.
+
+**Protocol-Constrained Generics**
+
+```swift
+protocol Drivable {
+    var wheels: Int { get }
+}
+
+struct Porsche: Drivable {
+    let wheels = 4
+}
+
+func drive<T: Drivable>(vehicle: T) {
+    print(vehicle.wheels)
+}
+
+drive(vehicle: Porsche())
 ```
-var num1 = 10
-var num2 = 20
-swapValues(&num1, &num2) // Works for Int
 
-var str1 = "Hello"
-var str2 = "World"
-swapValues(&str1, &str2) // Works for String too!
+`T: Drivable` restricts accepted types to those conforming to `Drivable`.
 
+**Comparable Constraint**
+
+```swift
+func higher<T: Comparable>(_ a: T, _ b: T) -> T {
+    a > b ? a : b
+}
+
+higher(10, 20)       // 20
+higher("A", "Z")     // "Z"
 ```
 
+**Generic Networking with Decodable**
+
+Avoid writing separate network functions for each model.
+
+```swift
+func fetchData<T: Decodable>(
+    _ type: T.Type,
+    from url: URL
+) async throws -> T {
+
+    let (data, _) = try await URLSession.shared.data(from: url)
+    return try JSONDecoder().decode(T.self, from: data)
+}
+```
+
+**Usage**
+
+```swift
+let user = try await fetchData(User.self, from: url)
+let repo = try await fetchData(Repo.self, from: url)
+```
+
+**Key:** Generics provide type safety and reusability while protocol constraints define which types are allowed.
 
 ---
-```
-func driveHome<T: Drivable>(vehicle: T) {
 
-}
+## Quick Interview Reminders
 
-Protocol Drivable {
-	var motor: Motor { get }
-	var wheels: Int { get }
-}
-
-i.e. 
-
-Struct Porsche911GT3: Drivable {
-	var motor: Motor
-	var wheels: Int
-}
-
-let my911 = Porsche911GT3(motor: Motor(), wheels: 4) 
-Let myMotorCyle = Motorcycle(motor: Motor(), wheels: 2)
-
-driveHome(vehicle: my911)
-driveHome(vehicle: myMotorcycle) 
-
-// Another example:
-
-func determineHigherValue<T: Comparable>(valueOne: T, valueTwo: T) {
-	let higherValue = valueOne > valueTwo ? Aliueone : valueTwo
-	print(“\(higherValue)”)
-
-}
-
-determineHigherValue(valueOne: “Sean”, valueTwo: “Swift”)
-
-// sample can convert following to Generics:
-
-func fetchUser(from url: URL) async throws -> User {
-	let (data, _) = try await URLSession.shared.data(from: url)
-
-	do {
-		return try decoder.decode(User.self, from: data)
-	} catch {
-		throw error
-	}
-} 
-
-func fetchRepo(from url: URL) async throws -> Rep {
-	let (data, _) = try await URLSession.shared.data(from: url)
-
-	do {
-		return try decoder.decode(Repo.self, from: data)
-	} catch {
-		throw error
-	}
-} 
-
-// Can be converted to Generics: 
-
-func fetchData<T: Decodable  >(for: T.Type, from url: URL) async throws -> T {
-	let (data, _) = try await URLSession.shared.data(from: url)
-
-	do {
-		return try decoder.decode(T.self, from: data)
-	} catch {
-		throw error
-	}
-} 
-```
-
-
-
+- **Class:** Reference semantics, identity and inheritance.
+- **Struct:** Value semantics and independent copies.
+- **@ViewBuilder:** Builds view hierarchies from multiple expressions.
+- **Array:** Ordered collection allowing duplicates.
+- **Set:** Unique elements with efficient membership checks.
+- **Closure:** Executable code passed or stored as a value.
+- **@escaping:** Closure can execute after its enclosing function returns.
+- **Generic `<T>`:** Reusable code for multiple types.
+- **Generic `<T: Protocol>`:** Restricts types to protocol conformers.
+- **Decodable:** Converts encoded data into Swift models.
+- **async/await:** Structured asynchronous programming.
