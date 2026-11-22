@@ -14,6 +14,7 @@
 - [Buttons](Buttons)
 - [List View Samples](ListViewSamples)
 - [Alert, ProgressViews](AlertSamples)
+- [Text](Text)
 - [Forms](Forms)
 
 #### UIView Components
