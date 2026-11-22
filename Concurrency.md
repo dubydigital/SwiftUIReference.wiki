@@ -3,12 +3,12 @@
 Async Await
 
 You can mark "async" and or "throws" if it "throws" something
-```
+```swift
 func getAppetizers() async throws ->  [Appetizer]  {... }
 ```
 
 ## Sample Network call: 
-```
+```swift
 import UIKit
 
 final class NetworkManager {
@@ -51,7 +51,7 @@ final class NetworkManager {
 
 ## View Model Function Sample
 Make sure to add @MainActor to ensure main thread ui changes are handled.
-```
+```swift
 // add "@MainActor" when using the async await api call getAppetrizersTask
 @MainActor final class AppetizerListViewModel: ObservableObject {
     @Published var appetizers: [Appetizer] = []
@@ -75,7 +75,7 @@ Make sure to add @MainActor to ensure main thread ui changes are handled.
 ```
 
 ## How it's called
-```
+```swift
 import SwiftUI
 struct AppetizerListView: View {
     @StateObject var viewModel = AppetizerListViewModel()

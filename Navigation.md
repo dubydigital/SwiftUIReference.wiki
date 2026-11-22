@@ -2,7 +2,7 @@
 
 ### Tab Bar
 Sample: 
-```
+```swift
 struct AppetizerTabView: View {
     
     var body: some View {

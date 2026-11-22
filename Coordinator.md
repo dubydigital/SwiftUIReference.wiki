@@ -2,7 +2,7 @@
 UIViewController ->  Coordinator -> SwiftUIView -> ContainerUIView
 
 ## SimpleVC: UIViewController
-```
+```swift
 import Foundation
 import UIKit
 import SwiftUI
@@ -73,7 +73,7 @@ struct ViewControllerPreview: UIViewControllerRepresentable {
 ```
 
 ## SimpleUIView: View
-```
+```swift
 import SwiftUI
 
 struct SimpleUIView: UIViewControllerRepresentable {
@@ -111,7 +111,7 @@ struct SimpleUIView: UIViewControllerRepresentable {
 ```
 
 ## SimpleContainerUIView: View
-```
+```swift
 import SwiftUI
 
 struct SimpleContainerUIView: View {

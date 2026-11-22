@@ -25,7 +25,7 @@
 | is	| Type checking
 
 ## Ternary Sample
-```
+```swift
  myBoolianValue ? 20 : 0
 ```
 ## 2. SwiftUI Advantages

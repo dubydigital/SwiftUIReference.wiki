@@ -14,7 +14,7 @@ Sample and best practices.
 
 
 ## Sample
-```
+```SWIFT
 import SwiftUI
 
 struct AccessibilityRefView: View {

@@ -2,7 +2,7 @@
 
 Sample a ListView with placeholder images that caches download images from a url. 
 // Sample Json response: 
-```
+```swift
 {
     "request": [
         {
@@ -20,7 +20,7 @@ Sample a ListView with placeholder images that caches download images from a url
 ```
 
 ## Network Manager
-```
+```swift
 import UIKit
 
 // Singleton
@@ -70,7 +70,7 @@ final class NetworkManager {
 ```
 
 ## Remote Image  Cached and place holder
-```
+```swift
 import SwiftUI
 internal import Combine
 
@@ -117,7 +117,7 @@ struct AppetizerRemoteImage: View {
 
 ## Used in a ListView Cell
 
-```
+```swift
 import SwiftUI
 
 struct AppetizerListCell: View {

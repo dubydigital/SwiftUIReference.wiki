@@ -2,7 +2,7 @@
 
 
 ## Sample 1 Simple: 
-```
+```swift
 
 let sampleArr = ["Terms", "xplain", "hardware check", "hardware select", "Voice download"]
  var body: some View {
@@ -26,7 +26,7 @@ Sample of Listview that
 1. Disables ListView 
 2. Blurs Navigation 
 
-```
+```swift
 // CODABLE Can use to parse
 // - Tpye alias
 // - Decodable when you receive
@@ -64,7 +64,7 @@ NavigationView {
 
 ## List View with Swipe To Delete: 
 
-```
+```swift
 struct OrderView: View {
     
     @State private var orderItems = MockData.orderItems
@@ -83,7 +83,7 @@ struct OrderView: View {
 }
 ```
 ### Altenatively you can write a function for delete
-```
+```swift
  ...
     
     var body: some View {
@@ -106,7 +106,7 @@ struct OrderView: View {
 
 #### Sample Data 
 
-```
+```swift
 struct MockData {
   static let orderItem4 = Appetizer(id: 0004,
                                            name: "Test Appetizer 4",
@@ -121,7 +121,7 @@ struct MockData {
 ```
 
 ### Sample to extend the LineSeparator all the way: 
-```
+```swift
 List(viewModel.appetizers, id: \.id) { appetizer in
                     AppetizerListCell(appetizer: appetizer)
 //                        .listRowSeparator(.hidden)

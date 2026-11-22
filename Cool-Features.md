@@ -2,7 +2,7 @@
 
 
 ## Using Link to Safari
-```
+```swift
  VStack {
         Link(destination: URL(string: viewModel.framework.urlString) ?? URL(string: "www.apple.com")! ) {
             AFButton(title: "Learn More")
@@ -10,7 +10,7 @@
     }
 ```
 alternative: 
-```
+```swift
 @State var isShowingSafariView = false
 ... 
  VStack {
@@ -29,12 +29,12 @@ alternative:
 ## Automatic Grammar Agreement 
 - available for some languages
 
-```
+```swift
 Text("^[\(count) Person](inflect: true)").padding()
 ```
 
 ### Sample Usecase: 
-```
+```swift
 import SwiftUI
 
 struct AutomaticGrammarAgreementRefView: View {

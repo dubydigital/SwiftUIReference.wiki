@@ -2,7 +2,7 @@
 
 Uses custom modifier and apply an extension to a View to style a button i.e.
 
-```
+```swift
 import SwiftUI
 
 struct StandardButtonStyle: ViewModifier {
@@ -22,7 +22,7 @@ extension View {
 ```
 
 ## Sample 
-```
+```swift
             Button {
                 print("Button tapped")
             } label: {

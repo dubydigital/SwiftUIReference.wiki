@@ -2,14 +2,14 @@
 
 
 ## Loop Through Array
-```
+```swift
 for val in myArray {
     //print(val)
 }
 ```
 
 ## Loop through 100 and display random values 100 times
-```
+```swift
 for i in 0...10 {
     //print("\(i). \(displayRandomValue())")
 }
@@ -38,14 +38,14 @@ for i in 0..<(sampleArr.count) {
 
 ```
 ## Basic Dictionary
-```
+```swift
 let myDict:NSDictionary =  ["Nepal": "Kathmandu", "Italy": "Rome", "England": "London"]
 print(myDict)
 ```
 
 
 ## Enumeration sample:
-```
+```swift
 enum StudentCustomEnum {
     case languageCase
     case emojiCase
@@ -73,7 +73,7 @@ switch value {
 ## 1. Standard SwiftUI Loops (ForEach)
 To loop in SwiftUI, the collection elements must either conform to Identifiable or be given a unique identifier keypath (typically \.self).
 
-```
+```swift
 import SwiftUI
 
 // 1. Core Data Model conforming to Identifiable
@@ -116,7 +116,7 @@ struct LoopExampleView: View {
 
 ## 2. Nested Loops (Creating a Grid/Matrix Layout)
 When nesting loops, ensure that identifiers at each layer do not conflict. If you're building a matrix, referencing row and column index numbers is a straightforward approach.
-```
+```swift
 struct MatrixLoopView: View {
     let rows = 4
     let columns = 4
@@ -146,7 +146,7 @@ struct MatrixLoopView: View {
 
 ## 3. Native Recursive Collections (OutlineGroup)
 For multi-level or file-system-style data schemas, SwiftUI includes a dedicated OutlineGroup component designed to render recursive collections on demand.
-```
+```swift
 // 1. Recursive Data Structure
 struct FileNode: Identifiable {
     let id = UUID()
@@ -186,7 +186,7 @@ struct RecursiveOutlineView: View {
 If you need programmatic views that visually embed deeper layers inside themselves (like structural view layouts, comment threads, or graphics), a custom subview can cleanly call itself recursively.
 Note: Always remember a base case limit (such as a maximum depth check) to prevent stack overflows or infinite rendering cycles.
 
-```
+```swift
 struct VisualRecursiveView: View {
     var body: some View {
         VStack {

@@ -1,6 +1,6 @@
 # Cache
 
-```
+```swift
 import UIKit
 
  private let cache = NSCache<NSString, UIImage>()
@@ -22,12 +22,12 @@ It is not normally saved permanently to disk. The cache is cleared when:
 <br>
 
 #### To clear the entire cache:
-```
+```swift
 cache.removeAllObjects()
 ```
 
 #### Sample Class:
-```
+```swift
 import UIKit
 
 // Singleton

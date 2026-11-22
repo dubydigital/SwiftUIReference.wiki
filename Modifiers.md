@@ -2,7 +2,7 @@
 
 Sample Modifier for button: 
 
-```
+```swift
 import Foundation
 import SwiftUI
 

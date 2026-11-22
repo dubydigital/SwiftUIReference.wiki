@@ -4,7 +4,7 @@ Sample of Binding. Essentially a parent classs has a Variable that can be contro
 
 
 ### My Parent Class
-```
+```swift
 struct AppetizerListView: View {
     @State private var isShowingDetail = false
 
@@ -21,12 +21,12 @@ struct AppetizerListView: View {
 ```
 
 ## Make sure to add the "$" on variables that are binding i.e. 
-```
+```swift
 MyChildClass(isShowingDetail: $isShowingDetail )
 ```
 
 ### My Child Class
-```
+```swift
 import SwiftUI
 struct MyChildClass: View {
     // My Binding variable: 
@@ -63,7 +63,7 @@ struct MyChildClass: View {
 
 ## Binding in a ViewModel Sample
 
-```
+```swift
 import SwiftUI
 final class FrameworkDetailViewModel: ObservableObject {
     var framework: Framework
@@ -77,7 +77,7 @@ final class FrameworkDetailViewModel: ObservableObject {
 ```
 
 How it's used: 
-```
+```swift
 import SwiftUI
 
 struct FrameworkDetailView: View {

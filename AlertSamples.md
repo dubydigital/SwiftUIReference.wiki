@@ -1,7 +1,7 @@
 # Alert | Progress Views
 
 ## Simple Sample alert
-```
+```SWIFT
 ZStack {
      ProgressView("Loading...")
                 .progressViewStyle(CircularProgressViewStyle(tint: .brandPrimary))
@@ -9,7 +9,7 @@ ZStack {
 }
 ```
 
-```
+```swift
 struct ActivityIndicator: UIViewRepresentable {
     func makeUIView(context: Context) -> UIActivityIndicatorView {
         let activityIndicatorView = UIActivityIndicatorView(style: .large)
@@ -36,7 +36,7 @@ struct LoadingView: View {
 
 
 ### Alert Item 
-```
+```swift
 import SwiftUI
 
 struct AlertItem: Identifiable {
@@ -65,7 +65,7 @@ struct AlertContext {
 
 
 ### View Model 
-```
+```swift
 import SwiftUI
 internal import Combine
 
@@ -82,9 +82,10 @@ final class AccountViewModel: ObservableObject {
     }
 }
 ```
+
 - [String Extension](StringExtension)
 ### View Using Alert 
-```
+```swift
 struct AccountView: View {
     @StateObject var accountViewModel = AccountViewModel()
     

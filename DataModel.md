@@ -3,7 +3,7 @@
 
 // Start with your object i.e.  Appetizer Object: 
 
-```
+```swift
 struct Appetizer: Decodable {
     let id: Int
     let name: String
@@ -25,7 +25,7 @@ struct Appetizer: Decodable {
 #### Identifiable 
 Make sure to use identifiable and provide unique id: 
 
-```
+```swift
 struct Appetizer: Decodable, Identifiable {
     let id: Int
     let name: String

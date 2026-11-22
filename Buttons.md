@@ -1,8 +1,7 @@
 # Buttons
 
 ### Button Sample
-
-```
+```swift
  // Button
             Button {
                 print("tapped")

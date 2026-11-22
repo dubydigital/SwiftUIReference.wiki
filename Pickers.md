@@ -3,7 +3,7 @@
 ## Date Picker
 ### Sample DatePicker
 
-```
+```swift
 var birthdate = Date()
 ...
 {
@@ -12,7 +12,7 @@ var birthdate = Date()
 ```
 
 ### Extension Custom DatePicker with range, i.e. 18 years old only
-```
+```swift
 extension Date {   
     var eighteenYearsAgo: Date {
         Calendar.current.date(byAdding: .year, value: -18, to: Date())!
@@ -23,7 +23,7 @@ extension Date {
 }
 ```
 Sample Use:
-```
+```swift
     DatePicker("Birthday",
                 selection: $accountViewModel.user.birthdate,
                 in: Date().oneHundredTenYearsAgo...Date().eighteenYearsAgo,

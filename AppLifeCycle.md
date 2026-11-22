@@ -1,7 +1,7 @@
 # App Life Cycle 
 
 
-```
+```swift
 @main // acts as main entry point to your program. 
 
 struct AppetizersApp: App { // Conforms to App, 'The type of scene representing the content of the app' 

@@ -6,7 +6,7 @@
 <p></p>
 In a network request, getAppetizers finishes executing before the server responds. The completed closure must therefore be stored and called later when the network request finishes.
 
-```
+```swift
 func getAppetizers(
     completed: @escaping (Result<[Appetizer], Error>) -> Void
 ) {
@@ -27,7 +27,7 @@ func getAppetizers(
 ```
 Without @escaping, Swift assumes the closure will be executed before getAppetizers returns:
 
-```
+```swift
 func performImmediately(completed: () -> Void) {
     completed()
 }
@@ -43,7 +43,7 @@ This closure:
 - Returns nothing, represented by Void
 
 Example usage:
-```
+```swift
 NetworkManager.shared.getAppetizers { result in
     switch result {
     case .success(let appetizers):

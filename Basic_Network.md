@@ -3,7 +3,7 @@
 
 > @escaping means the closure is allowed to outlive the function call. 
 
-```
+```swift
 func getAppetizers(
     completed: @escaping (Result<[Appetizer], Error>) -> Void
 ) {
@@ -24,14 +24,14 @@ func getAppetizers(
 ```
 
 Sample no @escaping:
-```
+```swift
 func performImmediately(completed: () -> Void) {
     completed()
 }
 ```
 
 Sample Data: 
-```
+```swift
 struct Appetizer: Decodable, Identifiable {
     let id: Int
     let name: String
@@ -119,14 +119,14 @@ final class NetworkManager {
 ```
 
 Result 
-```
+```swift
 Result<Success, Failure>
 // our custom result: 
 Result<[Appetizer], APError>
 ```
 
 ### Refactored Network Manager
-```
+```swift
 import Foundation
 
 // Singleton

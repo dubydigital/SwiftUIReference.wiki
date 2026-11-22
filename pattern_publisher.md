@@ -2,7 +2,7 @@
 
 
 ### Example with PassThrough
-```
+```swift
 import Combine
 import Foundation
 
@@ -42,7 +42,7 @@ viewModel.buttonTapped()
 - Use .sink(receiveValue:) or .sink(receiveCompletion:receiveValue:) to observe values.
 
 ### Example With Cancellable
-```
+```swift
 import Combine
 import Foundation
 
@@ -78,7 +78,7 @@ viewModel.buttonTapped()
 ```
 
 > Tip: You can store many Cancellables in a Set<AnyCancellable>:
-```
+```swift
 var cancellables = Set<AnyCancellable>()
 
 viewModel.buttonTapSubject
@@ -91,7 +91,7 @@ viewModel.buttonTapSubject
 
 --- 
 ### ScanEvent.swift
-```
+```swift
 public enum ScanEvent {
     case started
     case stopped
@@ -101,7 +101,7 @@ public enum ScanEvent {
 ```
 
 ### ScanEventManager
-```
+```swift
 import Combine
 public class ScanEventManager {
     public static let shared = ScanEventManager()
@@ -114,7 +114,7 @@ public class ScanEventManager {
 ```
 
 ### How to use it internally: 
-```
+```swift
 if let box = box, let image = image {
     self.boundingBox = box
     let result = ScanResult(image: image, timestamp: Date())
@@ -129,7 +129,7 @@ if let box = box, let image = image {
 
 
 ### Subscribe
-```
+```swift
 import ObjectScanner
 import Combine
 
@@ -158,7 +158,7 @@ struct ContentView: View {
 ```
 
 ### Sample
-```
+```swift
 
 // Sample 
 @State private var cancellables = Set<AnyCancellable>()
@@ -200,7 +200,7 @@ Examples:
 
 Think of it as:
 
-```
+```swift
 Publisher ---> emits values
 ```
 
@@ -220,7 +220,7 @@ The most common subscriber is:
 
 Think of it as:
 
-```
+```swift
 Publisher ---> Subscriber
 ```
 
@@ -273,7 +273,7 @@ subject.send("Hello")
 
 It behaves similarly to an event bus.
 
-```
+```swift
 send()
    ↓
 Publisher
@@ -303,8 +303,7 @@ let cancellable = publisher
 ```
 
 If you don't keep a reference to it:
-
-```
+```swift
 subscription is immediately destroyed
 ```
 

@@ -6,7 +6,7 @@ easy to update
 ### CON
  won't cache image
 
-```
+```swift
 import SwiftUI
 
 struct AppetizerListCell: View {
@@ -45,7 +45,7 @@ struct AppetizerListCell: View {
 ## Update Caching with Async Image
 only iOS 27 and later
 
-```
+```swift
 private let imageSession: URLSession = {
     let configuration = URLSessionConfiguration.default
 
@@ -60,7 +60,8 @@ private let imageSession: URLSession = {
 }()
 ```
 Then
-```
+
+```swift
 AsyncImage(url: URL(string: appetizer.imageURL)) { image in
     image
         .resizable()

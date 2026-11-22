@@ -4,7 +4,7 @@
 
 - @AppStorage uses NSUserDefaults and monitors it for changes.  Persistence of user storge ideal for small persistence. 
 
-```
+```swift
 
 import Foundation
 import SwiftUI

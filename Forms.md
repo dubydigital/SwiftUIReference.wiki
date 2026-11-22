@@ -1,7 +1,7 @@
 # Forms
 
 Form Samples: 
-```
+```swift
 import SwiftUI
 
 struct AccountView: View {
