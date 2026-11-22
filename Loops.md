@@ -10,9 +10,32 @@ for val in myArray {
 
 ## Loop through 100 and display random values 100 times
 ```
-for i in 1...100 {
+for i in 0...10 {
     //print("\(i). \(displayRandomValue())")
 }
+// Output 0 -> 10
+
+for i in 1...10 {
+    //print("\(i). \(displayRandomValue())")
+}
+// Output 1 -> 10
+
+for i in 1..<10 {
+    //print("\(i). \(displayRandomValue())")
+}
+// Output 1 -> 9
+
+for i in 0..<10 {
+    //print("\(i). \(displayRandomValue())")
+}
+// Output 0 -> 9
+
+let sampleArr = [1,2,3,4,5,6,7,8,9,10]
+for i in 0..<(sampleArr.count) {
+    //print("\(i). \(displayRandomValue())")
+}
+// Output 0 -> 9
+
 ```
 ## Basic Dictionary
 ```
