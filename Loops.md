@@ -1,6 +1,30 @@
 # Loops Recursive
 
 
+## Loop Through Dictionary
+```swift
+// Defining a dictionary with country codes and country names
+var countryCodes: [String: String] = [
+    "US": "United States",
+    "JP": "Japan",
+    "FR": "France",
+    "IN": "India"
+]
+
+for val in myDict {
+    print("val \(val.key)")
+}
+
+
+// Iterating over the dictionary
+for (code, name) in countryCodes {
+    print("\(code): \(name)")
+}
+
+
+
+```
+
 ## Loop Through Array
 ```swift
 for val in myArray {
