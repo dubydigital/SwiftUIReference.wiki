@@ -23,6 +23,16 @@
 | struct |||
 | class |||
 
+#### Dictionary
+```swift
+var emptyDict: [String: String] = [:]
+var responseMessages = [200: "OK",
+                        403: "Access forbidden",
+                        404: "File not found",
+                        500: "Internal server error"]
+
+```
+
 #### enum
 ```swift
 enum Direction {
