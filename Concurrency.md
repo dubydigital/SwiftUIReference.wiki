@@ -2,6 +2,46 @@
 
 Async Await
 
+
+#### Task
+```swift
+ Task {
+            do {
+                appetizers = try await NetworkManager.shared.getAppetizersTask()
+                isLoading = false
+            } catch {
+                alertItem = AlertContext.invalidResponse
+                isLoading = false
+            }
+        }
+
+
+// 1. Define the asynchronous throwing function
+func fetchUserData() async throws -> User {
+    let url = URL(string: "https://example.com")!
+    
+    // The network call suspends here, freeing the thread
+    let (data, _) = try await URLSession.shared.data(from: url) 
+    
+    let user = try JSONDecoder().decode(User.self, from: data)
+    return user
+}
+
+// 2. Call it from a synchronous context using a Task
+func loadProfile() {
+    Task {
+        do {
+            let user = try await fetchUserData()
+            print("Welcome back, \(user.name)")
+        } catch {
+            print("Failed to fetch user: \(error)")
+        }
+    }
+}
+
+```
+
+
 You can mark "async" and or "throws" if it "throws" something
 ```swift
 func getAppetizers() async throws ->  [Appetizer]  {... }
