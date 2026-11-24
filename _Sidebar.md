@@ -2,6 +2,7 @@
 ### [🏠 Home](Home)
 
 #### Basics
+- [BasicTypes](BasicTypes)
 - [Foundational](Foundational)
 - [Loops](Loops)
 - [Playgrounds](Playgrounds)
