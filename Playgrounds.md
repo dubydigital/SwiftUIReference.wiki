@@ -1,6 +1,6 @@
 Show Preview in Playgrounds for both UIKit and Swift UI
 
-```
+```swift
 import UIKit
 import PlaygroundSupport
 import SwiftUI
@@ -51,5 +51,12 @@ PlaygroundPage.current.needsIndefiniteExecution = true
 // Present the view controller in the Live View window 
 // Uncomment to just preview the simple MyViewController, make sure to comment out 
 //PlaygroundPage.current.liveView =  MyViewController() 
+
+
+import PlaygroundSupport
+
+PlaygroundPage.current.needsIndefiniteExecution = true
+PlaygroundPage.current.setLiveView(MyView())
+
 
 ```
