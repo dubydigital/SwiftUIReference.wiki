@@ -6,14 +6,14 @@ Async Await
 #### Task
 ```swift
  Task {
-            do {
-                appetizers = try await NetworkManager.shared.getAppetizersTask()
-                isLoading = false
-            } catch {
-                alertItem = AlertContext.invalidResponse
-                isLoading = false
-            }
-        }
+    do {
+        appetizers = try await NetworkManager.shared.getAppetizersTask()
+        isLoading = false
+    } catch {
+        alertItem = AlertContext.invalidResponse
+        isLoading = false
+    }
+}
 
 
 // 1. Define the asynchronous throwing function
