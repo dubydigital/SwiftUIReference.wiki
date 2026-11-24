@@ -2,7 +2,57 @@
 
 
 > @escaping means the closure is allowed to outlive the function call. 
+# Itunes Sample
+```swift
 
+struct MusicItem: Identifiable, Decodable {
+    let id = UUID() // For SwiftUIList
+    let trackName: String
+    let artistName: String
+    let artworkUrl100: String // 100x100 album art
+    
+    private enum CodingKeys: String, CodingKey {
+        case trackName, artistName, artworkUrl100 // excludes "id" to get rid of warning
+    }
+}
+
+struct SearchResult: Decodable {
+    let results: [MusicItem]
+}
+
+class MusicViewModel: ObservableObject {
+    @Published var musicItems: [MusicItem] = [] // empty string @published bc observable
+    
+    func fetchMusic(searchTerm: String) {
+        let formattedTerm = searchTerm.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        let urlString = "https://itunes.apple.com/search?term=\(formattedTerm)&entity=song&limit=200"
+        // https://itunes.apple.com/search?term=system%20of%20a%20down&entity=song&limit=200
+
+        
+        guard let url = URL(string: urlString) else { return }
+        
+        URLSession.shared.dataTask(with: url) { data, response, error in
+            if let data = data {
+                do {
+                    let result = try JSONDecoder().decode(SearchResult.self, from: data)
+                    DispatchQueue.main.async {
+                        self.musicItems = result.results
+                    }
+                } catch {
+                    print("Error Decoding JSON: \(error)")
+                }
+            }
+        }.resume()
+    }
+    
+}
+
+// To Call: 
+fetchMusic(searchTerm: "System Of A Down")
+```
+
+
+# Appetizer Sample
 ```swift
 func getAppetizers(
     completed: @escaping (Result<[Appetizer], Error>) -> Void
@@ -115,6 +165,8 @@ final class NetworkManager {
         task.resume()
     }
 }
+
+
 
 ```
 
