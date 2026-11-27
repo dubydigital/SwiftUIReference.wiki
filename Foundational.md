@@ -58,6 +58,32 @@ Both Create Objects
 | View Types | Heavyweight classes (UIView, UIViewController)	| Lightweight, disposable value types (struct conforming to View)| 
 
 
+## Strong vs Weak
+* calling self in thread after controller deallocated retains it. 
+* need to make it weak so when controller is dismissed, it should be deallocated
+```swift 
+// Strong by default
+Class Person {
+   var pet: Pet? 
+}
+// Weak
+// Child can't own parent or delegate
+class Child {
+   weak var parent: Parent? // Child does not own parent
+   weak var delegate: MyDelegate // used in delegate
+}
+```
+Another weak sample:
+```swift
+func scanCard() {
+    nfcService.onCardRead = { [weak self] balance in
+        guard let self = self else { return }   // or just `guard let self` (Swift 5.7+)
+        self.balanceLabel.text = "$\(balance)"
+    }
+    nfcService.beginSession()
+}
+```
+
 **Class — Shared Reference**
 
 ```swift
