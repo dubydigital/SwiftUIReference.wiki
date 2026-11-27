@@ -1,34 +1,7 @@
 
 # Foundational 
 
-## 1. Operators
-| Symbol | Info |
-|---|---|
-| + | Addition
-| - | Subtraction
-| / | Division
-| < | Less than
-| > | Greater than
-| == | Equals
-| != | Not equal
-| ! | Not or Force unwrap (postfix)
-| && | And
-| ? : | Ternary conditional
-| ... | Closed range (inclusive)
-| ..<   | Half-open range (excludes upper bound)
-| ===	| Reference identity (same class instance)
-| !==	| Reference non-identity
-| &	| In-out argument (&value)
-| ->	| Function return type
-| as?	| Conditional type cast
-| as!	| Forced type cast
-| is	| Type checking
-
-## Ternary Sample
-```swift
- myBoolianValue ? 20 : 0
-```
-## 2. SwiftUI Advantages
+## SwiftUI Advantages
 
 - **Declarative UI:** Views automatically update when state changes.
 - **State management:** `@State`, `@Binding` and `@Observable`.
