@@ -18,6 +18,35 @@
 | Tuple| (Type1, Type2)| ```let user = (name:"Alex", age: 29, isActive: true) ```|   |
 
 
+
+## 1. Operators
+| Symbol | Info |
+|---|---|
+| + | Addition
+| - | Subtraction
+| / | Division
+| < | Less than
+| > | Greater than
+| == | Equals
+| != | Not equal
+| ! | Not or Force unwrap (postfix)
+| && | And
+| ? : | Ternary conditional
+| ... | Closed range (inclusive)
+| ..<   | Half-open range (excludes upper bound)
+| ===	| Reference identity (same class instance)
+| !==	| Reference non-identity
+| &	| In-out argument (&value)
+| ->	| Function return type
+| as?	| Conditional type cast
+| as!	| Forced type cast
+| is	| Type checking
+
+## Ternary Sample
+```swift
+ myBoolianValue ? 20 : 0
+```
+
 | Custom Named Type       |       |       |
 |---    |---            |---    |
 | struct |||
@@ -32,6 +61,7 @@ var responseMessages = [200: "OK",
                         500: "Internal server error"]
 
 ```
+
 
 #### enum
 ```swift
