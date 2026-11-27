@@ -84,6 +84,94 @@ func scanCard() {
 }
 ```
 
+## Unowned
+Use it when the other object always outlives you, it can never be nil while you're alive.
+It's non-optional and it's not set to nil.  If the object is gone when you access, you crash: 
+```swift
+Class CreditCard {
+   unowned let customer: Customer // a card can't exist without its customer
+   init(customer: Customer){self.customer = customer}
+}
+
+class Customer {
+    let name: String
+    var card: CreditCard?
+
+    init(name: String) {
+        self.name = name
+    }
+
+    deinit {
+        print("Customer deallocated")
+    }
+}
+
+class CreditCard {
+    unowned let customer: Customer
+
+    init(customer: Customer) {
+        self.customer = customer
+    }
+
+    deinit {
+        print("CreditCard deallocated")
+    }
+}
+
+// Usage
+var customer: Customer? = Customer(name: "John")
+
+customer?.card = CreditCard(customer: customer!)
+
+print(customer?.card?.customer.name ?? "")
+// John
+
+customer = nil
+// Customer deallocated
+// CreditCard deallocated
+
+// Another Sample:
+nfcService.onCardRead = { [unowned self] balance in
+    self.balanceLabel.text = "$\(balance)"   // crashes if self is gone
+}
+```
+
+
+## Protocol:
+1. Define the protocol 
+```swift
+protocol Vehicle {
+    var speed: Int { get set }
+    func drive()
+}
+```
+2. Struct conforms to Vehicle
+```swift
+struct Car: Vehicle {
+    var speed: Int = 60
+
+    func drive() {
+        print("Car driving at \(speed) mph")
+    }
+}
+```
+
+### Protocol as generic
+```swift
+// Sample 1
+protocol DataService {
+    associatedtype T
+
+    func fetch() -> T
+}
+
+// Sample 2
+protocol DataService<T> {
+    associatedtype T
+    func fetch() -> T
+}
+```
+
 **Class — Shared Reference**
 
 ```swift
@@ -133,7 +221,7 @@ var content: some View {
 
 Containers such as `VStack`, `HStack` and `ZStack` use `@ViewBuilder` for their content closures.
 
-## 5. Array vs. Set
+## Array vs. Set
 
 | Array | Set |
 |---|---|
